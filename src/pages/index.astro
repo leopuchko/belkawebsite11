@@ -49,15 +49,17 @@ const pastEvents = eventsList.filter(_isPast).sort((a, b) => b.date.localeCompar
 const eventsLd = upcomingEvents.filter((e) => e.venue).map((e) => ({
   "@context": "https://schema.org",
   "@type": "Event",
-  name: `Belka — ${e.title}`,
+  name: `Белка (Belka) — ${e.title}`,
+  description: `${e.title} школы танца «Белка» (Belka) в Витебске.`,
   startDate: `${e.date}T${e.time ?? "19:00"}:00+03:00`,
   endDate: e.endTime ? `${e.date}T${e.endTime}:00+03:00` : undefined,
   typicalAgeRange: e.age?.replace('+', '-'),
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  location: { "@type": "Place", name: e.venue!.name, address: { "@type": "PostalAddress", streetAddress: e.venue!.street, addressLocality: "Витебск", addressCountry: "BY" } },
+  location: { "@type": "Place", name: e.venue!.name, address: { "@type": "PostalAddress", streetAddress: e.venue!.street, addressLocality: "Витебск", postalCode: "210001", addressCountry: "BY" } },
   image: e.img ? [`https://belkadance.by${e.img}`] : undefined,
-  organizer: { "@type": "Organization", name: "Школа танца Belka", url: "https://belkadance.by" },
+  performer: { "@type": "PerformingGroup", name: "Школа танца «Белка» (Belka)" },
+  organizer: { "@type": "Organization", "@id": "https://belkadance.by/#organization", name: "Школа танца «Белка» (Belka)", url: "https://belkadance.by" },
   url: "https://belkadance.by/#posters",
 }));
 
@@ -76,7 +78,7 @@ const groups = [
 <!-- ══ NAV ══ -->
 <header class="nav" id="top">
   <a href="#top" class="nav-brand">
-    <img src="/logo-white-nav.webp" alt="Belka" width="36" height="36" />
+    <img src="/logo-white-nav.webp" alt="Школа танца Белка" width="36" height="36" />
     <span class="name">Belka</span>
   </a>
   <nav class="nav-links" id="navLinks">
@@ -109,7 +111,7 @@ const groups = [
       </h1>
     </div>
     <div class="hero-meta">
-      <div class="cell"><div class="k">Стили</div><div class="v"><span class="accent">Hip-Hop</span> · Breaking · House<br/>Heels · <span class="accent">Acrobatics</span> · Stretch</div></div>
+      <div class="cell"><div class="k">Стили</div><div class="v"><span class="accent">Hip-Hop</span> · Breaking<br/><span class="accent">Acrobatics</span> · Stretch</div></div>
       <div class="cell"><div class="k">Возраст</div><div class="v">от <span class="accent">4</span><br/>до 45+</div></div>
       <div class="cell"><div class="k">Школа</div><div class="v">с <span class="accent">{founded}</span><br/>года</div></div>
       <div class="cell"><div class="k">Выступления</div><div class="v"><span class="accent">10+</span><br/>в год</div></div>
@@ -154,7 +156,7 @@ const groups = [
     <p class="body-text reel-desk" style="margin-top:24px;max-width:44ch">Живые выступления, отчётные концерты, чемпионаты.</p>
     <div class="reel-mob">
       <h2 class="h2" style="color:var(--paper)">{yearsActive} лет <span style="color:var(--orange)">в&nbsp;движении.</span></h2>
-      <p class="body-text" style="margin-top:14px;max-width:34ch">Танцевальная семья из Витебска. От первой тренировки до сцены.</p>
+      <p class="body-text" style="margin-top:14px;max-width:34ch">Школа танца «Белка» — танцевальная семья из Витебска. От первой тренировки до сцены.</p>
       <div class="reel-mob-stats">
         <div><b>1&nbsp;000+</b><span>выпускников</span></div>
         <div><b>20+</b><span>медалей на фестивалях</span></div>
@@ -170,7 +172,7 @@ const groups = [
     <h2 class="h2">{yearsActive} лет<br/><span class="o">в движении.</span></h2>
   </div>
   <div class="col-r">
-    <p class="lead">Танцевальная семья из Витебска. От первой тренировки до сцены.</p>
+    <p class="lead">Школа танца «Белка» — танцевальная семья из Витебска. От первой тренировки до сцены.</p>
     <div class="stats">
       <div class="stat">
         <div class="n"><span class="pre">более</span> 1&nbsp;000</div>
@@ -484,11 +486,13 @@ const groups = [
   <div class="footer-grid">
     <div class="footer-brand">
       <h3 class="name">Belka<span class="o">.</span></h3>
+      <p class="desc">Школа танца «Белка» в Витебске с {founded} года.</p>
     </div>
     <div class="footer-col">
       <h4>Адрес</h4>
       <ul>
-        <li><a href="https://maps.google.com/maps?q=Некрасова+2а+Витебск" target="_blank" rel="noopener">ул. Некрасова, 2а, ДК Железнодорожников</a></li>
+        <li><a href="https://www.google.com/maps/place/Dom+Kul'tury+Zheleznodorozhnikov/@55.1923945,30.1815435,17z/data=!4m6!3m5!1s0x46c573ec0107166b:0x24b850032ac7235c!8m2!3d55.1923945!4d30.1815435!16s%2Fg%2F1hdzwkqs1" target="_blank" rel="noopener">ул. Некрасова, 2а, ДК Железнодорожников</a></li>
+        <li><a href="https://yandex.by/maps/org/belka/197158912544/" target="_blank" rel="noopener">Яндекс Карты ↗</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -507,6 +511,7 @@ const groups = [
         <li><a href="https://instagram.com/belka.empire" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.youtube.com/@BelkaDance1" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://www.tiktok.com/@belkaempireby" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://vk.com/belka.dance" target="_blank" rel="noopener">ВКонтакте</a></li>
       </ul>
     </div>
   </div>

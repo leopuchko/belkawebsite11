@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Belka — школа танца в Витебске',
-  description = 'Школа танца «Belka» в Витебске. Hip-Hop, Breaking, Acro для детей и взрослых с 1997 года. Запись на пробное занятие — бесплатно.',
+  title = 'Школа танца «Белка» (Belka) в Витебске — танцы с 1997 года',
+  description = 'Школа танца «Белка» (Belka) в Витебске (ДК Железнодорожников, ул. Некрасова 2а). Hip-Hop, Breaking, акробатика и растяжка от 4 до 45+ лет. Пробное бесплатно.',
 } = Astro.props;
 
 const siteUrl = 'https://belkadance.by';
@@ -17,29 +17,49 @@ const canonical = siteUrl + Astro.url.pathname.replace(/\.html$/, '');
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Belka',
-  alternateName: 'Belka Dance / Belka Empire',
+  '@type': ['LocalBusiness', 'SportsActivityLocation'],
+  '@id': `${siteUrl}/#organization`,
+  name: 'Школа танца «Белка» (Belka)',
+  alternateName: ['Белка', 'Belka', 'Belka Dance', 'Belka Empire', 'БелкаДанс'],
   legalName: 'Частное учреждение культуры «БелкаДанс»',
   taxID: '391322646',
   description,
   url: siteUrl,
+  logo: ogImage,
   image: ogImage,
   telephone: '+375292175371',
   email: 'belka.puchko@gmail.com',
-  priceRange: 'BYN',
+  priceRange: '130 BYN/мес',
   foundingDate: '1997',
+  founder: {
+    '@type': 'Person',
+    name: 'Наталья Пучко',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'ул. Некрасова, 2а, ДК Железнодорожников',
     addressLocality: 'Витебск',
+    addressRegion: 'Витебская область',
+    postalCode: '210001',
     addressCountry: 'BY',
   },
-  areaServed: 'Витебск',
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 55.19239,
+    longitude: 30.18154,
+  },
+  hasMap: 'https://yandex.by/maps/org/belka/197158912544/',
+  areaServed: {
+    '@type': 'City',
+    name: 'Витебск',
+  },
+  knowsAbout: ['Hip-Hop', 'Breaking', 'Акробатика', 'Стретчинг', 'Современные танцы'],
   sameAs: [
     'https://instagram.com/belka.empire',
     'https://www.youtube.com/@BelkaDance1',
     'https://www.tiktok.com/@belkaempireby',
+    'https://vk.com/belka.dance',
+    'https://yandex.by/maps/org/belka/197158912544/',
   ],
 };
 ---
@@ -60,7 +80,7 @@ const jsonLd = {
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Belka" />
+    <meta property="og:site_name" content="Школа танца «Белка» (Belka)" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
